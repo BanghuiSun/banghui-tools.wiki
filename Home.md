@@ -1,1 +1,1 @@
-Welcome to the qtaf_wechat_bob wiki!
+Welcome to the banghui tools wiki!
