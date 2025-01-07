@@ -47,7 +47,7 @@ services:
 
 ```
 
-# _______________ grafana+prometheus _______________ #
+# prometheus
 1. 下载并安装 Prometheus：
 ```
 wget https://github.com/prometheus/prometheus/releases/download/v2.43.0/prometheus-2.43.0.linux-amd64.tar.gz
@@ -115,7 +115,7 @@ scrape_configs:
           - "10.13.4.17:8080"  # 自定义服务的地址和端口
 ```
 
-
+# Node Exporter
 3. 安装 Node Exporter：
 ```
 wget https://github.com/prometheus/node_exporter/releases/download/v1.6.1/node_exporter-1.6.1.linux-amd64.tar.gz
