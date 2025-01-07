@@ -16,24 +16,31 @@ services:
       - ./mysql_data:/var/lib/mysql
     networks:
       - hackmd-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-prootpassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: always
 
   hackmd:
     image: hackmdio/hackmd:latest
     container_name: hackmd
     ports:
-      - "3001:3000"
+      - "3001:3000"  # 可以根据需求修改端口映射
     environment:
       CMD_DB_URL: mysql://hackmd:hackmdpassword@mysql:3306/hackmd
-      CMD_USESSL: "false"              # 如果需要 HTTPS，可设置为 true 并配置 SSL。
-        #CMD_EMAIL: "591147893@qq.com.com"   # 设置管理员邮箱
-        #CMD_PASSWORD: "123456"              # 设置管理员密码
-      CMD_ALLOW_ORIGIN: "*"            # 可以修改为允许的跨域源
-      CMD_ALLOW_ANONYMOUS: "false"     # 禁止匿名访问
+      CMD_USESSL: "false"  # 如果需要 HTTPS，可设置为 true 并配置 SSL
+      #CMD_EMAIL: "591147893@qq.com"  # 设置管理员邮箱
+      #CMD_PASSWORD: "123456"  # 设置管理员密码
+      CMD_ALLOW_ORIGIN: "*"
+      CMD_ALLOW_ANONYMOUS: "false"
       CMD_ALLOW_REGISTRATION: "false"  # 启用用户注册
     depends_on:
       - mysql
     networks:
       - hackmd-network
+    restart: always
 
 volumes:
   mysql_data:
@@ -41,4 +48,5 @@ volumes:
 networks:
   hackmd-network:
     driver: bridge
+
 ```
