@@ -18,3 +18,9 @@ services:
         max-file: "3"
 
 ```
+
+## 使用
+pip install -r requirements.txt -i http://banghui.icu/simple --trusted-host banghui.icu
+
+## 下载
+pip download xxx
